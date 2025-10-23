@@ -1,0 +1,58 @@
+     88""Yb Yb  dP        db    .dP"Y8 88""Yb 88     88   88 88b 88 8888b.  
+     88__dP  YbdP        dPYb   `Ybo." 88__dP 88     88   88 88Yb88  8I  Yb 
+     88""Yb   8P        dP__Yb  o.`Y8b 88"""  88  .o Y8   8P 88 Y88  8I  dY 
+     88oodP  dP        dP""""Yb 8bodP' 88     88ood8 `YbodP' 88  Y8 8888Y
+= FIRST THINGS
+1. Open read me and check for immediate instructions. If any are listed remember them for later
+2. Check admin user and password and write it down.
+3. Get an idea of the forensic questions.
+
+= EASY POINTS
+== 1. To disable the guest session in LightDM, follow these steps
+-Open LightDM config file for editing using nano:
+            sudo nano /etc/lightdm/lightdm.conf
+Add the line 
+            allow-guest=false
+to the configuration file. It is generally recommended to add this line under the [SeatDefaults] section, or at the end of the file if that section is not present.
+Save the changes and exit the text editor. In nano, this is typically done by pressing Ctrl + O to write out, then Enter to confirm the filename, and Ctrl + X to exit.
+            sudo restart lightdm
+This will log you out, be sure to have user and pass ready.
+== 2. Enable UFW
+To enable UFW write
+            sudo ufw enable
+= MORE POINTS
+1. Do forensic questions if not already done.
+== Add a user to a group
+1. This should only be done if asked in the read me.
+             sudo gpasswd -a <user> <group>
+== Automatically check for updates
+1. Go to software and updates application
+2. In the updates tab, set all to daily. This keeps the system up to date for the future.
+== Check for unauth users
+1. Go to the settings application
+2. Click unlock in top right corner
+3. Find users that are not in the read me and delete them and their files.
+== Change administrative privileges for unauth users
+1. Navigate to same menu as above
+2. Click the toggle button next to administrator on that users page.
+== Removing unauth files
+1. In the terminal type
+              locate ' *<file type>'
+2. if files seem unrelated to work (like a taylor swift song or sum like that) type
+              sudo rm <directory of file>
+== Remove unauth/dangerous software
+1. Look in the applications tray for obvious unauth apps.
+1. OR: Find all running software by typing 
+              ps aux
+2. If any software are listed as bad in the readme or named sum like "devious hack tool" DELETE using
+              sudo apt remove wireshark -y
+              sudo apt autoremove -y
+Common hack tools are Netcat, John the Ripper, Metasploit, Nmap, Nessus, and Wireshark.
+== Ensure firefox is default browser
+1. Settings > Apps > Default apps > select firefox from "web"
+= PAM
+1. Lockout after failure to log in
+              sudo nano /etc/pam.d/common-auth
+Add this line before the “pam_unix.so” line:
+              auth required pam_tally2.so deny=5 unlock_time=300 onerr=fail audit even_deny_root_account
+This means lock account after 5 failed logins, unlock after 5 minutes (300 seconds), even root is locked.
